@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UniBridge AI</title>
+<meta name="claude:search" content="UniBridge AI is a student opportunity platform. Students browse internships, jobs, scholarships and events, save them, track applications, see deadlines and chat with a demo career assistant. It has an animated navy and purple look, like a startup product. All listings are labelled demo data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f6f7fc;--fg:#0b1437;--card:#fff;--mut:#5b6385;--line:#e2e5f2;--p:#7c5cff;--n:#0b1437;--ok:#12a36b;--hot:#e5484d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070c24;--fg:#eef0ff;--card:#111a3f;--mut:#a3aad0;--line:#243061}}
+:root[data-theme="dark"]{--bg:#070c24;--fg:#eef0ff;--card:#111a3f;--mut:#a3aad0;--line:#243061}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;line-height:1.1;margin:0 0 .5rem}
+a{color:inherit}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:.25rem;padding:.7rem 1rem;background:var(--n);color:#fff;overflow-x:auto}
+nav a{padding:.4rem .7rem;border-radius:99px;text-decoration:none;font-size:.9rem;white-space:nowrap;color:#cfd4f5}
+nav a.on,nav a:hover{background:rgba(124,92,255,.35);color:#fff}
+nav .logo{font:800 1.15rem "Bricolage Grotesque",sans-serif;color:#fff;margin-right:auto;padding-right:1rem}
+main{max-width:1100px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.btn{border:0;border-radius:12px;padding:.7rem 1.2rem;font:700 .95rem "DM Sans",sans-serif;cursor:pointer;background:var(--p);color:#fff;text-decoration:none;display:inline-block;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.g{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.s{padding:.4rem .75rem;font-size:.82rem}
+.hero{margin:-1.5rem -1rem 0;padding:4rem 1.2rem 5rem;background:radial-gradient(60% 80% at 80% 0,#5b3fd8 0,transparent 60%),var(--n);color:#fff;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;filter:blur(70px);background:#7c5cff;opacity:.35;animation:fl 9s ease-in-out infinite alternate}
+.hero:before{left:-80px;bottom:-120px}.hero:after{right:10%;top:-100px;background:#3d7bff;animation-delay:-4s}
+@keyframes fl{to{transform:translate(60px,-40px) scale(1.2)}}
+.hw{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem)}
+.hero p{color:#cfd4f5;max-width:34rem}
+.in{opacity:0;transform:translateY(24px);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.stack{position:relative;height:290px}
+.sc{position:absolute;inset:0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);border-radius:20px;padding:1.2rem;transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.sc.p0{transform:none;opacity:1}.sc.p1{transform:translate(18px,18px) scale(.95);opacity:.6}.sc.p2{transform:translate(36px,36px) scale(.9);opacity:.3}
+.ring{width:64px;height:64px;border-radius:50%;background:conic-gradient(#a995ff var(--r,70%),rgba(255,255,255,.15) 0);display:grid;place-items:center;font-weight:700;margin-top:.8rem}
+.ring i{font-style:normal;background:#1a2358;border-radius:50%;width:50px;height:50px;display:grid;place-items:center;font-size:.8rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;margin:-2.5rem 0 2rem;position:relative;z-index:2}
+.stat,.card,.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem}
+.stat b{font:800 2rem "Bricolage Grotesque",sans-serif;color:var(--p);display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;gap:.45rem}
+.card p{margin:0}.m{color:var(--mut);font-size:.88rem}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.tag{background:rgba(124,92,255,.15);color:var(--p);border-radius:99px;padding:.1rem .6rem;font-size:.75rem;font-weight:700}
+.demo{border:1px dashed var(--mut);color:var(--mut);border-radius:99px;padding:.1rem .6rem;font-size:.72rem}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.05rem .5rem;font-size:.78rem}
+.due{font-weight:700;color:var(--ok)}.due.hot{color:var(--hot)}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+input,select,textarea{font:inherit;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);max-width:100%}
+.sec{margin:3rem 0 1rem}
+.f3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal div{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;font-size:.75rem;padding:3px;background:var(--card)}
+.cal .has{background:rgba(124,92,255,.25);font-weight:700}.cal .soon{background:rgba(229,72,77,.25)}
+.chat{display:flex;flex-direction:column;gap:.6rem;max-height:50vh;overflow:auto;margin:1rem 0}
+.bub{padding:.7rem 1rem;border-radius:14px;max-width:85%;background:var(--card);border:1px solid var(--line);white-space:pre-wrap;animation:up .3s forwards;opacity:0}
+.bub.u{align-self:flex-end;background:var(--p);color:#fff;border:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem}
+.toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--n);color:#fff;padding:.7rem 1.2rem;border-radius:12px;z-index:9;animation:up .3s forwards;opacity:0}
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--mut);border:1px dashed var(--line);border-radius:16px}
+form{display:grid;gap:.7rem;max-width:420px}
+footer{padding:2rem 1rem;background:var(--n);color:#cfd4f5;text-align:center;font-size:.9rem}
+@media(max-width:760px){.hw{grid-template-columns:1fr}.stack{height:250px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.in,.bub,.toast{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer>UniBridge AI, One Platform. Unlimited Opportunities.<br>All listings are demo data and are not verified real opportunities.</footer>
+<script>
+const $=s=>document.querySelector(s);
+let S={users:[],u:null,saved:[],track:{},rem:[],prof:{},custom:[],del:[]};
+try{const x=localStorage.getItem("ub");if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+const save=()=>{try{localStorage.setItem("ub",JSON.stringify(S))}catch(e){}};
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return String(h)};
+const mk=(id,t,n,c,loc,paid,remote,d,sk,el,desc)=>({id,t,n,c,loc,paid,remote,d,sk,el,desc});
+const D=[
+mk(1,"internship","Frontend Developer Intern","Northwind Labs","Bengaluru",true,false,5,["React","CSS"],"B.Tech/BCA, year 2 to 4","Build UI components for a student analytics tool."),
+mk(2,"internship","Data Analyst Intern","Orbit Analytics","Remote",true,true,12,["Python","SQL"],"Any degree with statistics","Clean datasets and build weekly dashboards."),
+mk(3,"internship","UI/UX Design Intern","Pixel Harbor","Pune",false,false,20,["Figma","Research"],"Design or CS students","Unpaid portfolio project with mentor reviews."),
+mk(4,"internship","Cybersecurity Intern","ShieldGrid","Hyderabad",true,false,3,["Networking","Linux"],"B.Tech CSE/IT","Assist with vulnerability assessment reports."),
+mk(5,"job","Junior Software Engineer","Kite Systems","Remote",true,true,25,["Java","TypeScript"],"Fresher, 2026 batch","Full-time role on a payments platform team."),
+mk(6,"job","Part-time Content Associate","LearnLoop","Work from home",true,true,9,["Writing","SEO"],"Any graduate","Part-time, 15 hours a week."),
+mk(7,"job","Support Engineer","Cloudleaf","Chennai",true,false,16,["Communication","SQL"],"Fresher","Full-time customer engineering role."),
+mk(8,"scholarship","Merit Excellence Scholarship","Sample Education Trust","India",true,true,30,["Merit"],"Merit-based, 75% or more","Annual award for high scorers. Needs marksheets and ID.",),
+mk(9,"scholarship","Need-Based Tuition Grant","Sample Foundation","India",true,true,6,["Need-based"],"Family income below limit","Government-style need-based support. Needs income certificate.",),
+mk(10,"scholarship","Women in Tech Scholarship","Sample Private Fund","India",true,true,40,["STEM"],"Women in engineering","Private scholarship with mentorship.",),
+mk(11,"event","CampusHack 48-hour Hackathon","Demo Tech Club","Mumbai",false,false,14,["Teamwork","Any stack"],"All college students","Hackathon with team prizes.",),
+mk(12,"event","Startup Pitch Challenge","Demo E-Cell","Online",false,true,22,["Pitching"],"Student founders","Entrepreneurship competition with seed prizes.",),
+mk(13,"event","Resume Workshop","Demo Placement Cell","Online",false,true,2,["Resume"],"Final-year students","Free live workshop on strong resumes.",)];
+const all=()=>D.concat(S.custom).filter(x=>!S.del.includes(x.id));
+const T={internship:"Internships",job:"Jobs",scholarship:"Scholarships",event:"Competitions and events"};
+const ST=["Interested","Applied","Shortlisted","Selected","Rejected"];
+const toast=m=>{const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let tick;
+const card=x=>`<div class="card"><div class="row"><span class="tag">${x.t}</span><span class="demo">${x.demo===false?"Admin listing":"Demo listing"}</span></div><h3>${esc(x.n)}</h3><p class="m">${esc(x.c)}, ${esc(x.loc)}</p><p>${esc(x.desc)}</p><div class="row">${x.sk.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div><p class="m">${x.paid?"Paid or funded":"Unpaid"}, ${x.remote?"remote":"onsite"}. Eligibility: ${esc(x.el)}</p><div class="row"><span class="due ${x.d<=7?"hot":""}">${x.d<=7?"Closing soon: ":""}${x.d} days left</span></div><div class="row"><button class="btn s" data-a="apply" data-id="${x.id}">Apply now</button><button class="btn s g" data-a="save" data-id="${x.id}">${S.saved.includes(x.id)?"Remove bookmark":"Save"}</button><button class="btn s g" data-a="rem" data-id="${x.id}">${S.rem.includes(x.id)?"Reminder on":"Remind me"}</button></div></div>`;
+function need(){if(!S.u){location.hash="auth";return true}}
+const pages={
+home(){
+const L=all().slice(0,3);
+return `<section class="hero"><div class="hw"><div><h1 class="in">Your Future Starts With The Right Opportunity.</h1><p class="in" style="animation-delay:.15s">UniBridge AI brings internships, jobs, scholarships and competitions into one place, tracks your deadlines and suggests what fits your skills.</p><div class="row in" style="animation-delay:.3s"><a class="btn" href="#${S.u?"dashboard":"auth"}">Get started</a><a class="btn g" href="#internships" style="color:#fff">Explore opportunities</a></div></div><div class="stack in" style="animation-delay:.4s" id="stack">${L.map((x,i)=>`<div class="sc p${i}"><span class="tag">${x.t}</span><h3 style="margin-top:.6rem">${esc(x.n)}</h3><p class="m" style="color:#cfd4f5">${esc(x.c)}, ${esc(x.loc)}</p><div class="ring" style="--r:${Math.max(10,100-x.d*3)}%"><i>${x.d}d</i></div></div>`).join("")}</div></div></section>
+<div class="stats" style="margin-top:-2.5rem">${[["internship","Internships"],["job","Jobs"],["scholarship","Scholarships"],["event","Events"]].map(([t,l])=>`<div class="stat"><b data-n="${all().filter(x=>x.t===t).length}">0</b>${l}</div>`).join("")}</div>
+<h2 class="sec">Everything a student needs</h2><div class="f3">${[["Smart search","Filter by type, location, skills, paid status and remote work."],["Deadline calendar","See what closes soon and switch on reminders."],["Application tracker","Move each application from Interested to Selected."],["AI career assistant","Ask about eligibility, skills and resume tips."]].map(([a,b])=>`<div class="box"><h3>${a}</h3><p class="m">${b}</p></div>`).join("")}</div>
+<h2 class="sec">How it works</h2><div class="f3">${["Create your profile with skills and interests.","Search and save the opportunities that fit.","Track every application and deadline."].map((t,i)=>`<div class="box"><h3>Step ${i+1}</h3><p class="m">${t}</p></div>`).join("")}</div>
+<h2 class="sec">What students say</h2><p class="m">Sample testimonials for the demo, not from real users.</p><div class="f3">${["I stopped missing scholarship dates.","The tracker kept my applications organised.","Finding remote internships took minutes."].map((t,i)=>`<div class="box"><p>“${t}”</p><p class="m">Sample student ${i+1}</p></div>`).join("")}</div>`},
+auth(){const mode=S.mode||"login";return `<h2>${mode==="login"?"Log in":"Create your account"}</h2><form id="af">${mode==="signup"?'<input name="name" placeholder="Full name" required>':""}<input name="email" type="email" placeholder="Email" required><input name="pw" type="password" placeholder="Password (6+ characters)" minlength="6" required><button class="btn">${mode==="login"?"Log in":"Sign up"}</button><p class="m">Demo auth runs in this browser only. Use an email containing “admin” to open the admin panel. The Supabase version replaces this with real email auth and Row Level Security.</p><button type="button" class="btn g" data-a="mode">${mode==="login"?"New here? Sign up":"Have an account? Log in"}</button></form>`},
+dashboard(){if(need())return"";const A=all(),sk=(S.prof.skills||"").toLowerCase().split(",").map(s=>s.trim()).filter(Boolean);
+const rec=A.map(x=>[x,x.sk.filter(s=>sk.includes(s.toLowerCase())).length]).sort((a,b)=>b[1]-a[1]||a[0].d-b[0].d).slice(0,3).map(a=>a[0]);
+const soon=A.filter(x=>x.d<=14).sort((a,b)=>a.d-b.d);
+const cal=Array.from({length:28},(_,i)=>{const h=A.filter(x=>x.d===i+1);return `<div class="${h.length?(i<7?"soon":"has"):""}" title="${esc(h.map(x=>x.n).join(", "))}">${i+1}${h.length?" ●":""}</div>`}).join("");
+return `<h2>Welcome, ${esc(S.u.name.split(" ")[0])}</h2><div class="stats" style="margin-top:1rem">${[["internship","Internships"],["job","Jobs"],["scholarship","Scholarships"],["event","Events"]].map(([t,l])=>`<div class="stat"><b data-n="${A.filter(x=>x.t===t).length}">0</b>${l}</div>`).join("")}<div class="stat"><b data-n="${S.saved.length}">0</b>Saved</div></div>
+<h3 class="sec">Recommended for you</h3>${sk.length?"":'<p class="m">Add skills in your profile to improve these picks.</p>'}<div class="grid">${rec.map(card).join("")}</div>
+<h3 class="sec">Deadline calendar, next 28 days</h3><div class="cal">${cal}</div><p class="m">Red days are within a week.</p>
+<h3 class="sec">Closing within 14 days</h3><div class="grid">${soon.map(card).join("")||'<div class="empty">Nothing closing soon.</div>'}</div>`},
+list(t){const f=S.f||{};return `<h2>${T[t]}</h2><div class="bar"><input id="q" placeholder="Search title, skill, company, location" value="${esc(f.q||"")}"><select id="pd"><option value="">Paid or unpaid</option><option value="1">Paid or funded</option><option value="0">Unpaid</option></select><select id="rm"><option value="">Remote or onsite</option><option value="1">Remote</option><option value="0">Onsite</option></select><select id="dl"><option value="">Any deadline</option><option value="7">Within 7 days</option><option value="14">Within 14 days</option><option value="30">Within 30 days</option></select></div><div class="grid" id="res"></div>`},
+assistant(){return `<h2>AI career assistant</h2><p class="m">Demo assistant: replies are labelled sample responses written by rules. The ask() function is the single place to connect a real AI API.</p><div class="chat" id="chat"><div class="bub">Sample response: Hi! Ask about internships, scholarships, skills for a role, or resume tips.</div></div><form id="cf" style="max-width:none;grid-template-columns:1fr auto"><input id="ci" placeholder="Ask something" required><button class="btn">Send</button></form>`},
+saved(){if(need())return"";const L=all().filter(x=>S.saved.includes(x.id));return `<h2>Saved opportunities</h2>${L.length?`<div class="grid">${L.map(card).join("")}</div>`:'<div class="empty">Nothing saved yet. Bookmark opportunities from any listing.</div>'}`},
+tracker(){if(need())return"";const A=all();return `<h2>Application tracker</h2><div class="cols">${ST.map(s=>`<div class="box"><h3>${s}</h3>${A.filter(x=>S.track[x.id]===s).map(x=>`<p><b>${esc(x.n)}</b><br><select data-a="st" data-id="${x.id}">${ST.map(o=>`<option ${o===s?"selected":""}>${o}</option>`).join("")}</select></p>`).join("")||'<p class="m">Empty</p>'}</div>`).join("")}</div>`},
+profile(){if(need())return"";const p=S.prof;const i=(k,l)=>`<input name="${k}" placeholder="${l}" value="${esc(p[k]||"")}">`;return `<h2>Student profile</h2><form id="pf">${i("name","Full name")}${i("college","College name")}${i("degree","Degree and branch")}${i("year","Current year")}${i("skills","Skills, comma separated")}${i("interests","Interests")}${i("pref","Career preferences")}<label class="m">Resume<input type="file" name="resume" accept=".pdf,.doc,.docx"></label><p class="m">${p.resume?"Resume on file: "+esc(p.resume):"No resume chosen."}</p><button class="btn">Save profile</button></form>`},
+admin(){if(need())return"";if(!S.u.admin)return '<div class="empty">Admin access only.</div>';const A=all();return `<h2>Admin dashboard</h2><div class="stats" style="margin-top:1rem"><div class="stat"><b>${A.length}</b>Listings</div><div class="stat"><b>${S.users.length}</b>Students</div><div class="stat"><b>${S.saved.length}</b>Saves</div></div><h3>Add opportunity</h3><form id="adf"><input name="n" placeholder="Title" required><input name="c" placeholder="Organisation" required><select name="t">${Object.keys(T).map(k=>`<option>${k}</option>`).join("")}</select><input name="loc" placeholder="Location" required><input name="d" type="number" min="1" placeholder="Days until deadline" required><input name="sk" placeholder="Skills, comma separated"><input name="el" placeholder="Eligibility"><textarea name="desc" placeholder="Description"></textarea><label><input type="checkbox" name="paid"> Paid</label><label><input type="checkbox" name="remote"> Remote</label><button class="btn">Add listing</button></form><h3 class="sec">Manage listings</h3>${A.map(x=>`<div class="row box" style="margin-bottom:.5rem"><b style="flex:1">${esc(x.n)}</b><span class="tag">${x.t}</span><button class="btn s g" data-a="del" data-id="${x.id}">Delete</button></div>`).join("")}<h3 class="sec">Student accounts</h3>${S.users.map(u=>`<div class="box" style="margin-bottom:.5rem">${esc(u.name)}, ${esc(u.email)}</div>`).join("")||'<div class="empty">No accounts yet.</div>'}`}
+};
+function filt(t){const f=S.f||{};return all().filter(x=>x.t===t&&(!f.q||(x.n+x.c+x.loc+x.sk.join()).toLowerCase().includes(f.q.toLowerCase()))&&(!f.pd||String(+x.paid)===f.pd)&&(!f.rm||String(+x.remote)===f.rm)&&(!f.dl||x.d<=+f.dl)).sort((a,b)=>a.d-b.d)}
+function res(t){const L=filt(t);$("#res").innerHTML=L.length?L.map(card).join(""):'<div class="empty">No matches. Clear a filter or try another keyword.</div>'}
+function count(){document.querySelectorAll("[data-n]").forEach(e=>{const n=+e.dataset.n,s=performance.now();(function f(now){const k=Math.min(1,(now-s)/900);e.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(f)})(s)})}
+function route(){clearInterval(tick);const h=(location.hash||"#home").slice(1),t=["internships","jobs","scholarships","events"],ty=["internship","job","scholarship","event"],i=t.indexOf(h);
+const links=[["home","Home"],["internships","Internships"],["jobs","Jobs"],["scholarships","Scholarships"],["events","Events"],["assistant","AI assistant"],["dashboard","Dashboard"],["saved","Saved"],["tracker","Tracker"],["profile","Profile"]];if(S.u&&S.u.admin)links.push(["admin","Admin"]);
+$("#nav").innerHTML=`<span class="logo">UniBridge AI</span>${links.map(([k,l])=>`<a href="#${k}" class="${k===h?"on":""}">${l}</a>`).join("")}${S.u?'<a href="#" data-a="out">Log out</a>':'<a href="#auth">Log in</a>'}`;
+$("#app").innerHTML=i>=0?pages.list(ty[i]):(pages[h]||pages.home)();
+if(i>=0){res(ty[i]);["pd","rm","dl"].forEach(k=>{$("#"+k).value=(S.f||{})[k]||""})}
+count();window.scrollTo(0,0);
+if(h==="home"){let r=0;tick=setInterval(()=>{r++;document.querySelectorAll(".sc").forEach((c,j)=>{c.className="sc p"+((j-r%3+3)%3)})},3000)}}
+function ask(q){q=q.toLowerCase();const sk=S.prof.skills||"your skills";const top=n=>all().filter(x=>x.t===n).sort((a,b)=>a.d-b.d).slice(0,2).map(x=>`${x.n} (${x.d} days left)`).join(", ");
+if(/intern/.test(q))return "Sample response: closing soonest in internships: "+top("internship")+". Match them against "+sk+".";
+if(/scholar/.test(q))return "Sample response: check "+top("scholarship")+". Keep marksheets, ID and an income certificate ready.";
+if(/resume|cv/.test(q))return "Sample response: keep it to one page, lead with projects, use numbers for impact, and mirror skills from the listing.";
+if(/skill|role|learn/.test(q))return "Sample response: for software roles build one project in React or Python, learn Git and SQL, and practise explaining your work.";
+if(/deadline|soon/.test(q))return "Sample response: closing within a week: "+(all().filter(x=>x.d<=7).map(x=>x.n).join(", ")||"nothing right now")+".";
+return "Sample response: I can help with internships, scholarships, skills, resumes and deadlines. Try one of those."}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=+b.dataset.id;
+if(a==="out"){e.preventDefault();S.u=null;save();location.hash="home";route();return}
+if(a==="mode"){S.mode=S.mode==="signup"?"login":"signup";route();return}
+if(["apply","save","rem"].includes(a)){if(!S.u){toast("Log in first");location.hash="auth";return}
+if(a==="save"){S.saved=S.saved.includes(id)?S.saved.filter(x=>x!==id):S.saved.concat(id);if(!S.track[id]&&S.saved.includes(id))S.track[id]="Interested"}
+if(a==="rem"){S.rem=S.rem.includes(id)?S.rem.filter(x=>x!==id):S.rem.concat(id);toast(S.rem.includes(id)?"Reminder set":"Reminder removed")}
+if(a==="apply"){S.track[id]="Applied";toast("Marked Applied. Demo listing, so there is no real application link.")}
+save();const y=window.scrollY;route();window.scrollTo(0,y)}
+if(a==="del"){S.del.push(id);save();route()}});
+document.addEventListener("change",e=>{if(e.target.dataset.a==="st"){S.track[+e.target.dataset.id]=e.target.value;save();route()}
+if(["pd","rm","dl"].includes(e.target.id)){S.f=Object.assign(S.f||{},{[e.target.id]:e.target.value});const ty=["internship","job","scholarship","event"][["internships","jobs","scholarships","events"].indexOf(location.hash.slice(1))];res(ty)}});
+document.addEventListener("input",e=>{if(e.target.id==="q"){S.f=Object.assign(S.f||{},{q:e.target.value});const ty=["internship","job","scholarship","event"][["internships","jobs","scholarships","events"].indexOf(location.hash.slice(1))];res(ty)}});
+document.addEventListener("submit",e=>{e.preventDefault();const id=e.target.id,f=Object.fromEntries(new FormData(e.target));
+if(id==="af"){const em=f.email.toLowerCase();if(S.mode==="signup"){if(S.users.some(u=>u.email===em)){toast("That email already has an account. Log in instead.");return}const u={name:f.name,email:em,pw:hash(f.pw),admin:em.includes("admin")};S.users.push(u);S.u=u}else{const u=S.users.find(x=>x.email===em&&x.pw===hash(f.pw));if(!u){toast("Email or password is wrong, or the account does not exist.");return}S.u=u}
+S.prof.name=S.prof.name||S.u.name;save();location.hash="dashboard";route()}
+if(id==="pf"){const r=f.resume&&f.resume.name;delete f.resume;S.prof=Object.assign(S.prof,f,r?{resume:r}:{});save();toast("Profile saved");route()}
+if(id==="adf"){S.custom.push({id:Date.now(),t:f.t,n:f.n,c:f.c,loc:f.loc,paid:!!f.paid,remote:!!f.remote,d:+f.d,sk:(f.sk||"").split(",").map(s=>s.trim()).filter(Boolean),el:f.el||"Open",desc:f.desc||"",demo:false});save();toast("Listing added");route()}
+if(id==="cf"){const i=$("#ci"),c=$("#chat");c.insertAdjacentHTML("beforeend",`<div class="bub u">${esc(i.value)}</div>`);const a=ask(i.value);i.value="";setTimeout(()=>{c.insertAdjacentHTML("beforeend",`<div class="bub">${esc(a)}</div>`);c.scrollTop=c.scrollHeight},500)}});
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
